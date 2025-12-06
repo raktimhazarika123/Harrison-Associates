@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harrison & Associates - Premier Legal Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #1a1a1a;
+            --navy: #0f1f3d;
+            --ivory: #fdfbf7;
+            --cream: #f5f2ed;
+            --gold: #c9a55a;
+            --gold-dark: #9d7d3a;
+            --grey: #64676d;
+            --light-grey: #e8e6e1;
+            --shadow-sm: 0 2px 8px rgba(15, 31, 61, 0.06);
+            --shadow-md: 0 4px 20px rgba(15, 31, 61, 0.08);
+            --shadow-lg: 0 12px 40px rgba(15, 31, 61, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--charcoal);
+            background-color: var(--ivory);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.02em;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(253, 251, 247, 0.92);
+            backdrop-filter: blur(20px);
+            padding: 1.25rem 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(201, 165, 90, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar.scrolled {
+            padding: 0.875rem 0;
+            background: rgba(253, 251, 247, 0.97);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--navy);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--navy) 0%, #152b52 100%);
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(15, 31, 61, 0.2);
+        }
+
+        .nav-cta:hover {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 165, 90, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(15, 31, 61, 0.88) 0%, rgba(26, 26, 26, 0.75) 100%), 
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(201, 165, 90, 0.12) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.7; }
+        }
+
+        .hero-content {
+            max-width: 950px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: 0.01em;
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-cta {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: white;
+            padding: 1.25rem 3rem;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            display: inline-block;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 30px rgba(201, 165, 90, 0.35);
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(201, 165, 90, 0.45);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 8rem 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--navy);
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--grey);
+            font-size: 1.15rem;
+            margin-bottom: 5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--cream);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            border-radius: 2px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--navy);
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .about-text p {
+            margin-bottom: 1.75rem;
+            color: var(--grey);
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        .about-quote {
+            border-left: 3px solid var(--gold);
+            padding-left: 2rem;
+            font-style: italic;
+            color: var(--navy);
+            margin: 2.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .credentials {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .credential {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 2px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--light-grey);
+        }
+
+        .credential:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold);
+        }
+
+        .credential strong {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .credential span {
+            font-size: 0.9rem;
+            color: var(--grey);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Practice Areas */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .practice-card {
+            background: white;
+            padding: 3rem 2.5rem;
+            border-radius: 2px;
+            border: 1px solid var(--light-grey);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .practice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--gold-dark) 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .practice-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold);
+        }
+
+        .practice-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .practice-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--navy) 0%, #1a365d 100%);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.75rem;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .practice-card:hover .practice-icon {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            transform: scale(1.05);
+        }
+
+        .practice-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .practice-card p {
+            color: var(--grey);
+            line-height: 1.8;
+            font-size: 0.98rem;
+        }
+
+        /* Why Choose Us */
+        .features {
+            background: linear-gradient(180deg, var(--ivory) 0%, var(--cream) 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: white;
+            border-radius: 2px;
+            border: 1px solid var(--light-grey);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .feature-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .feature-card p {
+            color: var(--grey);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--navy);
+            color: white;
+        }
+
+        .testimonials .section-title {
+            color: white;
+        }
+
+        .testimonials .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .testimonial {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem 2.5rem;
+            border-radius: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-size: 6rem;
+            color: var(--gold);
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            padding-top: 2rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+        }
+
+        /* Booking Form */
+        .booking {
+            background: var(--cream);
+        }
+
+        .booking-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 4rem 3.5rem;
+            border-radius: 2px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--light-grey);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--light-grey);
+            border-radius: 2px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background: var(--ivory);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(201, 165, 90, 0.1);
+        }
+
+        .form-submit {
+            background: linear-gradient(135deg, var(--navy) 0%, #1a365d 100%);
+            color: white;
+            padding: 1.25rem 2.5rem;
+            border: none;
+            border-radius: 2px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(15, 31, 61, 0.25);
+        }
+
+        .form-submit:hover {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 165, 90, 0.35);
+        }
+
+        /* FAQ */
+        .faq {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 1.25rem;
+            border-radius: 2px;
+            overflow: hidden;
+            border: 1px solid var(--light-grey);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--gold);
+        }
+
+        .faq-question {
+            background: var(--ivory);
+            padding: 1.75rem 2rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--navy);
+            border: none;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+            letter-spacing: 0.01em;
+            position: relative;
+        }
+
+        .faq-question::after {
+            content: '+';
+            position: absolute;
+            right: 2rem;
+            font-size: 1.5rem;
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-question:hover {
+            background: var(--cream);
+        }
+
+        .faq-answer {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            color: var(--grey);
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .faq-answer.active {
+            padding: 1.75rem 2rem;
+            max-height: 500px;
+        }
+
+        /* Contact */
+        .contact {
+            background: var(--ivory);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--light-grey);
+        }
+
+        .contact-info h4 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 0.5rem;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--light-grey);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            min-width: 80px;
+            padding-top: 0.25rem;
+        }
+
+        .contact-item p {
+            color: var(--charcoal);
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .map-container {
+            height: 450px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--light-grey);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--charcoal);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.75rem;
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-links { gap: 2rem; }
+            .practice-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 769px) {
+            .contact-content { 
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3rem; }
+            .section { padding: 5rem 0; }
+            .section-title { font-size: 2.5rem; }
+            .about-content { 
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .credentials,
+            .practice-grid,
+            .features-grid,
+            .testimonials-grid { 
+                grid-template-columns: 1fr;
+            }
+            .footer-content { 
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .contact-info {
+                padding: 2rem;
+            }
+            .contact-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .contact-item strong {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo serif">Harrison & Associates</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#practice">Practice Areas</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#booking" class="nav-cta">Book Appointment</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="serif">Protecting Your Rights with Experience and Integrity</h1>
+            <p>Civil, Criminal, Corporate & Personal Legal Representation You Can Rely On</p>
+            <a href="#booking" class="hero-cta">Schedule a Consultation</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <h2 class="section-title serif">About Our Firm</h2>
+            <p class="section-subtitle">Built on a foundation of excellence, integrity, and unwavering dedication to our clients</p>
+            <div class="about-content">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Margaret Harrison, Senior Partner" class="about-image">
+                <div class="about-text">
+                    <h3 class="serif">Margaret Harrison, Senior Partner</h3>
+                    <p>With over two decades of distinguished legal practice, Margaret Harrison has built a reputation for unwavering dedication to client advocacy and exceptional courtroom results. Our firm combines traditional legal excellence with innovative approaches to serve our clients' evolving needs.</p>
+                    <p class="about-quote">"Every client deserves not just legal representation, but a trusted advisor who understands that behind every case is a person whose life and future matter deeply. That's the foundation of everything we do."</p>
+                    <div class="credentials">
+                        <div class="credential">
+                            <strong>24+</strong>
+                            <span>Years Experience</span>
+                        </div>
+                        <div class="credential">
+                            <strong>500+</strong>
+                            <span>Cases Won</span>
+                        </div>
+                        <div class="credential">
+                            <strong>ABA</strong>
+                            <span>Certified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Areas -->
+    <section id="practice" class="section">
+        <div class="container">
+            <h2 class="section-title serif">Practice Areas</h2>
+            <p class="section-subtitle">Comprehensive legal services tailored to your unique needs</p>
+            <div class="practice-grid">
+                <div class="practice-card">
+                    <div class="practice-icon">FL</div>
+                    <h4 class="serif">Family Law</h4>
+                    <p>Divorce, custody, adoption, and domestic relations handled with sensitivity and expertise.</p>
+                </div>
+                <div class="practice-card">
+                    <div class="practice-icon">CL</div>
+                    <h4 class="serif">Corporate Law</h4>
+                    <p>Business formation, contracts, mergers, and corporate governance for growing enterprises.</p>
+                </div>
+                <div class="practice-card">
+                    <div class="practice-icon">RE</div>
+                    <h4 class="serif">Real Estate</h4>
+                    <p>Property transactions, zoning issues, and real estate litigation services.</p>
+                </div>
+                <div class="practice-card">
+                    <div class="practice-icon">CD</div>
+                    <h4 class="serif">Criminal Defense</h4>
+                    <p>Aggressive defense strategies for misdemeanor and felony charges.</p>
+                </div>
+                <div class="practice-card">
+                    <div class="practice-icon">PI</div>
+                    <h4 class="serif">Personal Injury</h4>
+                    <p>Maximum compensation for accident victims and their families.</p>
+                </div>
+                <div class="practice-card">
+                    <div class="practice-icon">WP</div>
+                    <h4 class="serif">Wills & Probate</h4>
+                    <p>Estate planning and probate administration to protect your legacy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section features">
+        <div class="container">
+            <h2 class="section-title serif">Why Choose Our Firm</h2>
+            <p class="section-subtitle">Excellence backed by proven results and unwavering commitment</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-number serif">24+</div>
+                    <h4>Years of Experience</h4>
+                    <p>Decades of legal expertise across multiple practice areas</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-number serif">$</div>
+                    <h4>Transparent Pricing</h4>
+                    <p>Clear fee structures with no hidden costs or surprises</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-number serif">1st</div>
+                    <h4>Client-Centered Strategy</h4>
+                    <p>Your goals and concerns drive every legal decision we make</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-number serif">94%</div>
+                    <h4>Success Rate</h4>
+                    <p>Proven track record of favorable outcomes for our clients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section testimonials">
+        <div class="container">
+            <h2 class="section-title serif">Client Testimonials</h2>
+            <p class="section-subtitle">Hear from those who have trusted us with their most important legal matters</p>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">Margaret's expertise in corporate law saved our company during a complex merger. Her attention to detail and strategic thinking were invaluable.</p>
+                    <div class="testimonial-author">— Robert K., CEO</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">During the most difficult time in my family's life, the Harrison team provided not just legal counsel, but genuine care and support.</p>
+                    <div class="testimonial-author">— Sarah M., Client</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">Professional, thorough, and results-driven. They exceeded every expectation in handling my personal injury case.</p>
+                    <div class="testimonial-author">— James T., Client</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="booking" class="section booking">
+        <div class="container">
+            <h2 class="section-title serif">Schedule Your Consultation</h2>
+            <p class="section-subtitle">Take the first step toward resolving your legal matter with confidence</p>
+            <form class="booking-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Legal Service Needed *</label>
+                    <select id="service" name="service" required>
+                        <option value="">Please select...</option>
+                        <option value="family">Family Law</option>
+                        <option value="corporate">Corporate Law</option>
+                        <option value="real-estate">Real Estate</option>
+                        <option value="criminal">Criminal Defense</option>
+                        <option value="personal-injury">Personal Injury</option>
+                        <option value="wills-probate">Wills & Probate</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="preferredDate">Preferred Date</label>
+                    <input type="date" id="preferredDate" name="preferredDate">
+                </div>
+                <div class="form-group">
+                    <label for="message">Brief Description (Optional)</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Please provide a brief overview of your legal matter..."></textarea>
+                </div>
+                <button type="submit" class="form-submit">Book My Appointment</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title serif">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Find answers to common questions about our services and process</p>
+            <div class="faq">
+                <div class="faq-item">
+                    <button class="faq-question">How do I prepare for my initial consultation?</button>
+                    <div class="faq-answer">
+                        <p>Bring any relevant documents, a list of questions, and a brief timeline of events. We'll guide you through the rest during our meeting.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">What are your legal fees?</button>
+                    <div class="faq-answer">
+                        <p>Our fees vary by practice area and case complexity. We offer transparent pricing and will discuss all costs during your consultation.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Do you offer emergency consultations?</button>
+                    <div class="faq-answer">
+                        <p>Yes, we understand legal emergencies don't follow business hours. Contact us for urgent matters and we'll arrange immediate assistance.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">How long do cases typically take?</button>
+                    <div class="faq-answer">
+                        <p>Case duration depends on complexity and type. We'll provide realistic timelines based on your specific situation during consultation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="section-title serif">Contact & Location</h2>
+            <p class="section-subtitle">We're here to help and ready to serve your legal needs</p>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h4 class="serif">Office Information</h4>
+                    <div class="contact-item">
+                        <strong>Address</strong>
+                        <p>1247 Corporate Boulevard, Suite 300<br>Los Angeles, CA 90210</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone</strong>
+                        <p>(555) 123-4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email</strong>
+                        <p>info@harrisonlegal.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Office Hours</strong>
+                        <p>Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 2:00 PM<br>Emergency consultations available</p>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.927!2d-118.406!3d34.090!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bc7f4b0b0b0b%3A0x0!2sBeverly+Hills%2C+CA+90210!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 class="serif">Harrison & Associates</h4>
+                    <p>Dedicated legal representation with a personal touch. Your success is our commitment.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <p><a href="#about">About</a></p>
+                    <p><a href="#practice">Practice Areas</a></p>
+                    <p><a href="#booking">Book Consultation</a></p>
+                    <p><a href="#contact">Contact Us</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Practice Areas</h4>
+                    <p><a href="#practice">Family Law</a></p>
+                    <p><a href="#practice">Corporate Law</a></p>
+                    <p><a href="#practice">Real Estate</a></p>
+                    <p><a href="#practice">Criminal Defense</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <p><a href="#">Privacy Policy</a></p>
+                    <p><a href="#">Terms of Service</a></p>
+                    <p><a href="#">Bar Association</a></p>
+                    <p><a href="#">Professional Standards</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Harrison & Associates – All Rights Reserved. Licensed to practice law in California.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // FAQ accordion functionality
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = button.nextElementSibling;
+                const isActive = button.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-question').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelectorAll('.faq-answer').forEach(ans => {
+                    ans.classList.remove('active');
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    button.classList.add('active');
+                    answer.classList.add('active');
+                }
+            });
+        });
+
+        // Form submission handling
+        document.querySelector('.booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simple validation
+            if (!data.fullName || !data.email || !data.phone || !data.service) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Simulate form submission with success animation
+            const submitBtn = this.querySelector('.form-submit');
+            submitBtn.textContent = 'Booking Confirmed ✓';
+            submitBtn.style.background = 'linear-gradient(135deg, #2d5016 0%, #3d6820 100%)';
+            
+            setTimeout(() => {
+                alert('Thank you for your appointment request! We will contact you within 24 hours to confirm your consultation.');
+                this.reset();
+                submitBtn.textContent = 'Book My Appointment';
+                submitBtn.style.background = '';
+            }, 1500);
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.practice-card, .feature-card, .testimonial, .credential').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
